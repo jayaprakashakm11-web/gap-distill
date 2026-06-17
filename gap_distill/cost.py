@@ -34,6 +34,7 @@ def benchmark(model_path: str, cfg: Config) -> dict:
         with torch.no_grad():
             model.generate(ids, attention_mask=attn, max_new_tokens=new_tokens,
                           min_new_tokens=new_tokens, do_sample=False,
+                          temperature=None, top_p=None, top_k=None,
                           pad_token_id=tok.pad_token_id, use_cache=True)
         torch.cuda.synchronize()
         return time.time() - t0

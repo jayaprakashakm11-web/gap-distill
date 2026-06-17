@@ -97,7 +97,8 @@ gap_distill/
 
 ## Environment
 
-AMD MI300X (ROCm) or any CUDA GPU. `transformers`, `datasets`, `lm-eval>=0.4.5`, `accelerate`, and
-a matching `torch`. If a GPU kernel errors on attention, set `attn_implementation="eager"` in the
-config.
+AMD MI300X (ROCm) or any CUDA GPU. `transformers`, `datasets`, `accelerate`, and a matching
+`torch`. Evaluation uses a built-in scorer by default (no extra package); `lm-eval` is optional and
+only needed if you pass `--use-lm-eval` for leaderboard-comparable numbers. If a GPU kernel errors
+on attention, set `attn_implementation="eager"` in the config.
 ```

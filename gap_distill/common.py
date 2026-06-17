@@ -80,12 +80,13 @@ def load_causal_lm(model_id: str, attn_implementation: str, *, for_generation: b
     if for_generation:
         tokenizer.padding_side = "left"
 
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id,
-        torch_dtype=torch.bfloat16,
-        low_cpu_mem_usage=True,
-        attn_implementation=attn_implementation,
-    ).to("cuda:0")
+    # Newer transformers renamed torch_dtype -> dtype; try the new name, fall back to the old.
+    kwargs = dict(low_cpu_mem_usage=True, attn_implementation=attn_implementation)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, **kwargs)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, **kwargs)
+    model = model.to("cuda:0")
     return model, tokenizer
 
 
