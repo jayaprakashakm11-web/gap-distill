@@ -1,0 +1,8 @@
+cat > .gitignore <<'EOF'
+__pycache__/
+*.pyc
+runs/                 # checkpoints, traces, eval output, phases.jsonl — all generated
+*.safetensors
+.venv/
+.ipynb_checkpoints/
+EOF
